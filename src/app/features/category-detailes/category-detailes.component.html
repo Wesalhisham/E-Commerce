@@ -1,0 +1,56 @@
+<section class="bg-linear-to-br from-primary-600 to-primary-500 px-6 py-12 font-sans text-white">
+  <div class=" container max-w-7xl">
+    
+    <nav class="mb-8 flex items-center gap-2 text-sm font-medium opacity-90">
+      <a routerLink="/" class="cursor-pointer opacity-80 hover:opacity-100">Home</a>
+      <span class="opacity-60">/</span>
+      <a routerLink="/categories" class="cursor-pointer opacity-80 hover:opacity-100">Categories</a>
+      <span class="opacity-60">/</span>
+      <span class="font-bold">{{categ().name}}</span>
+    </nav>
+
+    <div class="flex items-center gap-5">
+      <div class="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/20 p-2 shadow-lg backdrop-blur-sm">
+        <img 
+          [src]="categ().image" 
+          alt="Music Category" 
+          class="h-14 w-14 object-contain"
+        />
+      </div>
+
+      <div>
+        <h1 class="text-3xl font-bold ">{{categ().name}}</h1>
+        <p class="mt-2 text-lg font-medium opacity-90">
+          Choose a subcategory to browse products
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class=" my-8 lg:mx-10">
+    <div class="container">
+      <a routerLink="/categories" class="cursor-pointer opacity-70 hover:text-emerald-600">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Categories</a>
+
+    <h3 class="my-7 font-bold text-xl">40 Subcategories in {{categ().name}}</h3>
+
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4  gap-8">
+
+            @for (catg of subCategs(); track catg._id) {
+              <a [routerLink]="['/categoryProduct', catg.category]" class="card cursor-pointer rounded-2xl bg-white shadow p-5 hover:-translate-y-1 hover:outline hover:outline-primary-500 hover:shadow-xl duration-300">
+                <div class="bg-primary-50 rounded-xl w-14 h-14 flex justify-center items-center">
+                    <i class="fa fa-folder-open text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="card-text my-3 font-bold text-xl hover:text-emerald-600">{{catg.name}} </h3>
+                <a class="text-primary-500 mt-3 card-p">Browse Prooducts <i class="fa-solid fa-arrow-right"></i></a>
+
+            </a>
+            }
+
+        </div>
+    </div>
+   
+</section>

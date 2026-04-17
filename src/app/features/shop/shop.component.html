@@ -1,0 +1,67 @@
+<section class="bg-linear-to-br from-primary-600 to-primary-500 px-6 py-12 font-sans text-white">
+  <div class=" container max-w-7xl">
+    
+    <nav class="mb-8 flex items-center gap-2 text-sm font-medium opacity-90">
+      <a routerLink="/" class="cursor-pointer opacity-80 hover:opacity-100">Home</a>
+      <span class="opacity-60">/</span>
+      <a routerLink="/brand" class="cursor-pointer opacity-80 hover:opacity-100">All Products</a>
+     
+    </nav>
+
+    <div class="flex items-center gap-5">
+      <div class="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/20 p-2 shadow-lg backdrop-blur-sm">
+        <i class="fa-solid fa-box-open text-4xl"></i>
+      </div>
+
+      <div>
+        <h1 class="text-3xl font-bold ">All Products</h1>
+        <p class="mt-2 text-lg font-medium opacity-90">
+         Explore our complete product collection
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="2xl:px-5">
+    <div class="container">
+        <div class="my-6 text-sm text-gray-500">Showing {{productList().length}} products</div>
+
+    
+    <div class="my-5 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        <!-- | search:searchInput  (pipe) -->
+      @for (product of productList()  | paginate: 
+      { id: 'foo',
+        itemsPerPage: pageSize(),
+        currentPage: cp(),
+        totalItems: total()
+    }; track $index) {
+
+       <app-card [product]="product"/>
+        }
+
+    </div>
+
+    <div class="flex justify-center items-center my-10">
+            <pagination-controls  
+                    (pageChange)="pageChanged($event)" 
+                    id="foo"
+                      [maxSize]="9"
+                      [directionLinks]="true"
+                      [autoHide]="true"
+                      [responsive]="true"
+                      previousLabel="Previous"
+                      nextLabel="Next"
+                      screenReaderPaginationLabel="Pagination"
+                      screenReaderPageLabel="page"
+                      screenReaderCurrentLabel="You're on page">
+</pagination-controls>
+    </div>
+    </div>
+</section>
+
+
+
+                     

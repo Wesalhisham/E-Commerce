@@ -1,0 +1,51 @@
+import { Component, inject } from '@angular/core';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from "@angular/router";
+import { AuthService } from '../../core/auth/services/auth.service';
+
+@Component({
+  selector: 'app-login',
+  imports: [RouterLink , ReactiveFormsModule],
+  templateUrl: './login.component.html',
+  styleUrl: './login.component.css',
+})
+export class LoginComponent {
+  // in social app -> formgroup 
+  // in e-commarce -> form bluider
+  private readonly fb = inject(FormBuilder);
+  private readonly authService= inject(AuthService);
+  private readonly router=inject(Router)
+
+  loginForm:FormGroup= this.fb.group({
+
+    email:["" , [Validators.required , Validators.email]],
+    password:["" , [Validators.required , Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/)]],
+  })
+
+
+  submitForm():void{
+    if(this.loginForm.valid){  // to cannot submit uncoreect data
+      console.log(this.loginForm.value)
+      this.authService.signIn(this.loginForm.value).subscribe({
+        next:(res)=>{
+          console.log(res)
+          if(res.message==="success"){
+            // to home , save token , dave userinfo
+            localStorage.setItem('freshToken' , res.token)
+            localStorage.setItem('freshUser' , JSON.stringify(res.user))
+            this.authService.logged.set(true)
+            this.router.navigate(['/'])
+          }
+        },
+        error:(err)=>{
+          console.log(err)
+        }
+      })
+
+    }
+    else{
+      this.loginForm.markAllAsTouched()
+    }
+
+  }
+}

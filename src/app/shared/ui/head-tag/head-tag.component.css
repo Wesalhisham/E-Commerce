@@ -1,0 +1,8 @@
+.head::before{
+    content: "";
+    height: 39px;
+    width: 8px;
+    position: absolute;
+    background: linear-gradient(to bottom ,lab(66.9756% -58.27 19.5419) ,lab(44.4871% -41.0396 11.0361)  );
+    border-radius: 20px;
+}

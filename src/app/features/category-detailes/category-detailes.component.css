@@ -1,0 +1,9 @@
+.card:hover .card-text{
+    color: var(--color-primary-600);
+}
+.card-p{
+    visibility: hidden;
+}
+.card:hover .card-p{
+   visibility: visible;
+}

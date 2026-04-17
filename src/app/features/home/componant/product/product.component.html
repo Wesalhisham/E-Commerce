@@ -1,0 +1,21 @@
+<section class="2xl:px-5">
+    <div class="container">
+         <app-head-tag>
+         <h2 class="ps-5 font-bold text-3xl">Featured <span class="text-primary-600">Products</span></h2>
+        <a routerLink="/shop" class="cursor-pointer font-medium text-lg">View More Product<i class="ms-2 fa fa-arrow-right"></i></a>
+
+      </app-head-tag>
+    
+    <div class="my-3 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        <!-- | search:searchInput  (pipe) -->
+      @for (product of productList() ; track $index) {
+        @if($index%4==0){
+            <app-card [product]="product"/>
+        }
+        }
+
+    </div>
+
+
+    </div>
+</section>
